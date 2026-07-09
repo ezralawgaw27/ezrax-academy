@@ -1,0 +1,1200 @@
+
+/* ==========================================================
+   Dawa Medium Clinic
+   style.css
+   Part 2A
+   Global Styles • Variables • Header • Hero • Buttons
+========================================================== */
+
+/* ================= GOOGLE FONT ================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ================= CSS VARIABLES ================= */
+
+:root{
+
+    --primary:#0d6efd;
+    --secondary:#1fbf75;
+    --accent:#4fc3f7;
+
+    --white:#ffffff;
+    --dark:#f5f9ff;
+    --gray:#6c757d;
+    --dark:#1d3557;
+
+    --shadow:0 10px 30px rgba(0,0,0,.08);
+
+    --radius:18px;
+
+    --transition:.35s ease;
+
+    --gradient:linear-gradient(
+        135deg,
+        #0d6efd,
+        #33b5e5,
+        #1fbf75
+    );
+
+}
+
+/* ================= DARK MODE ================= */
+
+body.dark{
+
+    --white:#101820;
+    --light:#16213e;
+    --dark:#ffffff;
+    --gray:#d7d7d7;
+
+    background:#101820;
+    color:#fff;
+
+}
+
+/* ================= RESET ================= */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:var(--white);
+
+    color:var(--dark);
+
+    line-height:1.7;
+
+    transition:var(--transition);
+
+}
+
+img{
+
+    width:100%;
+
+    display:block;
+
+}
+
+a{
+
+    text-decoration:none;
+
+}
+
+ul{
+
+    list-style:none;
+
+}
+
+section{
+
+    padding:90px 8%;
+
+}
+
+/* ================= SCROLL BAR ================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:50px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#ececec;
+
+}
+
+/* ================= SECTION TITLE ================= */
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:60px;
+
+}
+
+.section-title h2{
+
+    font-size:2.3rem;
+
+    color:var(--primary);
+
+    margin-bottom:10px;
+
+}
+
+.section-title p{
+
+    color:var(--gray);
+
+    font-size:1rem;
+
+}
+
+/* ================= BUTTONS ================= */
+
+.btn{
+
+    display:inline-block;
+
+    background:var(--gradient);
+
+    color:#fff;
+
+    padding:14px 30px;
+
+    border-radius:50px;
+
+    transition:var(--transition);
+
+    font-weight:600;
+
+    box-shadow:var(--shadow);
+
+}
+
+.btn:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.btn-outline{
+
+    display:inline-block;
+
+    border:2px solid var(--primary);
+
+    color:var(--primary);
+
+    padding:13px 30px;
+
+    border-radius:50px;
+
+    transition:var(--transition);
+
+    font-weight:600;
+
+}
+
+.btn-outline:hover{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+/* ================= HEADER ================= */
+
+.header{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    padding:18px 8%;
+
+    background:rgba(255,255,255,.96);
+
+    backdrop-filter:blur(10px);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    z-index:1000;
+
+    box-shadow:0 2px 15px rgba(0,0,0,.05);
+
+}
+
+body.dark .header{
+
+    background:#16213e;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:1.3rem;
+
+    font-weight:700;
+
+    color:var(--primary);
+
+}
+
+.logo i{
+
+    font-size:2rem;
+
+    color:var(--secondary);
+
+}
+
+.navbar{
+
+    display:flex;
+
+    gap:30px;
+
+}
+
+.navbar a{
+
+    color:var(--dark);
+
+    font-weight:500;
+
+    transition:var(--transition);
+
+}
+
+.navbar a:hover{
+
+    color:var(--primary);
+
+}
+
+.header-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.header-right select{
+
+    padding:8px 12px;
+
+    border-radius:8px;
+
+    border:1px solid #ddd;
+
+    font-family:inherit;
+
+}
+
+#theme-toggle{
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:var(--gradient);
+
+    color:#fff;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    transition:var(--transition);
+
+}
+
+#theme-toggle:hover{
+
+    transform:rotate(180deg);
+
+}
+
+.menu-btn{
+
+    display:none;
+
+    font-size:1.6rem;
+
+    color:var(--primary);
+
+    cursor:pointer;
+
+}
+
+/* ================= HERO ================= */
+
+.hero{
+
+    min-height:100vh;
+
+    display:grid;
+
+
+grid-template-columns:1fr 1fr;
+
+    align-items:center;
+
+    gap:60px;
+
+    background:linear-gradient(
+        to right,
+        #eef7ff,
+        #ffffff
+    );
+
+    padding-top:130px;
+
+}
+
+body.dark .hero{
+
+    background:#101820;
+
+}
+
+.hero-content h1{
+
+    font-size:3.3rem;
+
+    color:var(--primary);
+
+    margin-bottom:15px;
+
+    line-height:1.2;
+
+}
+
+.hero-content h2{
+
+    font-size:2rem;
+
+    margin-bottom:20px;
+
+}
+
+.hero-content p{
+
+    color:var(--gray);
+
+    margin-bottom:35px;
+
+    max-width:600px;
+
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.hero-image{
+
+    animation:float 4s ease-in-out infinite;
+
+}
+
+.hero-image img{
+
+    border-radius:25px;
+
+    box-shadow:var(--shadow);
+
+}
+
+/* ================= FLOAT ANIMATION ================= */
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ================= FADE IN ================= */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.hero-content{
+
+    animation:fadeIn 1s ease;
+
+}
+
+.hero-image{
+
+    animation:fadeIn 1.2s ease;
+}
+
+/* ==========================================================
+   PART 2B-1
+   ABOUT SECTION + SERVICES SECTION
+==========================================================*/
+
+/* ================= ABOUT SECTION ================= */
+
+.about{
+    background: var(--light);
+}
+
+.about-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.about-box{
+    background:var(--white);
+    padding:35px 30px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+    position:relative;
+    overflow:hidden;
+}
+
+.about-box::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:6px;
+    background:var(--gradient);
+}
+
+.about-box:hover{
+    transform:translateY(-10px);
+}
+
+.about-box h3{
+    color:var(--primary);
+    margin-bottom:15px;
+    font-size:1.4rem;
+}
+
+.about-box p{
+    color:var(--gray);
+    line-height:1.8;
+}
+
+.about-box:hover h3{
+    color:var(--secondary);
+}
+
+/* ================= SERVICES ================= */
+
+.services{
+    background:#fff;
+}
+
+.services-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.service-card{
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:40px 30px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+    position:relative;
+    overflow:hidden;
+}
+
+.service-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        135deg,
+        rgba(13,110,253,.08),
+        rgba(31,191,117,.08)
+    );
+    transition:.6s;
+}
+
+.service-card:hover::before{
+    left:0;
+}
+
+.service-card:hover{
+    transform:translateY(-12px);
+}
+
+.service-card i{
+    width:90px;
+    height:90px;
+    line-height:90px;
+    border-radius:50%;
+    background:var(--gradient);
+    color:#fff;
+    font-size:2.2rem;
+    margin-bottom:25px;
+    position:relative;
+    z-index:2;
+}
+
+.service-card h3{
+    color:var(--primary);
+    margin-bottom:15px;
+    font-size:1.35rem;
+    position:relative;
+    z-index:2;
+}
+
+.service-card p{
+    color:var(--gray);
+    line-height:1.7;
+    position:relative;
+    z-index:2;
+}
+
+.service-card:hover i{
+    transform:rotate(10deg) scale(1.08);
+    transition:.4s;
+}
+
+.service-card:hover h3{
+    color:var(--secondary);
+}
+
+/* ================= SIMPLE FADE-UP ANIMATION ================= */
+
+.about-box,
+.service-card{
+    animation:fadeIn .9s ease;
+}
+
+> @P͎h͎a͎n͎t͎o͎m͎B͎o͎y͎:
+/* ==========================================================
+   PART 2B-2
+   Doctors • Testimonials • Contact
+==========================================================*/
+
+/* ==========================================================
+   DOCTORS
+==========================================================*/
+
+.doctors{
+    background:var(--light);
+}
+
+.doctor-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    margin-top:40px;
+}
+
+.doctor-card{
+    background:var(--white);
+    border-radius:var(--radius);
+    overflow:hidden;
+    text-align:center;
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+}
+
+.doctor-card:hover{
+    transform:translateY(-10px);
+}
+
+.doctor-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.doctor-card h3{
+    margin-top:20px;
+    color:var(--primary);
+    font-size:1.4rem;
+}
+
+.doctor-card p{
+    color:var(--gray);
+    margin:10px 0;
+}
+
+.doctor-card span{
+    display:inline-block;
+    margin-bottom:25px;
+    background:var(--gradient);
+    color:#fff;
+    padding:8px 18px;
+    border-radius:30px;
+    font-size:.9rem;
+}
+
+/* ==========================================================
+   TESTIMONIALS
+==========================================================*/
+
+.testimonials{
+    background:#fff;
+}
+
+.testimonial-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.testimonial-card{
+    background:var(--white);
+    padding:35px 30px;
+    text-align:center;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+    position:relative;
+}
+
+.testimonial-card:hover{
+    transform:translateY(-10px);
+}
+
+.testimonial-card::before{
+    content:"★★★★★";
+    display:block;
+    color:#f4b400;
+    font-size:1rem;
+    margin-bottom:15px;
+}
+
+.testimonial-card img{
+    width:90px;
+    height:90px;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid var(--primary);
+    margin:0 auto 20px;
+}
+
+.testimonial-card h3{
+    color:var(--primary);
+    margin-bottom:12px;
+}
+
+.testimonial-card p{
+    color:var(--gray);
+    font-style:italic;
+    line-height:1.8;
+}
+
+/* ==========================================================
+   CONTACT
+==========================================================*/
+
+.contact{
+    background:var(--light);
+}
+
+.contact-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:40px;
+    align-items:start;
+}
+
+/* Contact Information */
+
+.contact-info{
+    background:var(--white);
+    padding:35px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+
+.contact-info h3{
+    color:var(--primary);
+    margin-bottom:25px;
+}
+
+.contact-info p{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+    color:var(--gray);
+}
+
+.contact-info i{
+    color:var(--secondary);
+    font-size:1.2rem;
+}
+
+/* Map */
+
+.map{
+    margin-top:30px;
+}
+
+.map img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:18px;
+    box-shadow:var(--shadow);
+}
+
+/* ==========================================================
+   CONTACT FORM
+==========================================================*/
+
+.contact-form{
+    background:var(--white);
+    padding:35px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+
+.contact-form form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:15px 18px;
+    border:1px solid #d9d9d9;
+    border-radius:12px;
+    outline:none;
+    font-family:inherit;
+    font-size:1rem;
+    transition:var(--transition);
+    background:#fff;
+}
+
+.contact-form textarea{
+    resize:vertical;
+    min-height:150px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(13,110,253,.12);
+}
+
+.contact-form button{
+    border:none;
+    cursor:pointer;
+    font-size:1rem;
+}
+
+> @P͎h͎a͎n͎t͎o͎m͎B͎o͎y͎:
+/* ==========================================================
+   ANIMATIONS
+==========================================================*/
+
+.doctor-card,
+.testimonial-card,
+.contact-info,
+.contact-form{
+    animation:fadeIn .9s ease;
+}
+
+> @P͎h͎a͎n͎t͎o͎m͎B͎o͎y͎:
+/* ==========================================================
+   PART 2C
+   Footer • Floating Buttons • Dark Mode • Responsive Design
+==========================================================*/
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#0d1b2a;
+    color:darkblue;
+    padding:70px 8% 25px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:40px;
+}
+
+.footer-box h3{
+    margin-bottom:20px;
+    color:#fff;
+    font-size:1.3rem;
+}
+
+.footer-box p{
+    color:#d8d8d8;
+    line-height:1.8;
+}
+
+.footer-box a{
+    display:block;
+    color:#d8d8d8;
+    margin:10px 0;
+    transition:var(--transition);
+}
+
+.footer-box a:hover{
+    color:var(--secondary);
+    padding-left:6px;
+}
+
+.socials{
+    display:flex;
+    gap:15px;
+    margin-top:15px;
+}
+
+.socials a{
+    width:45px;
+    height:45px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(255,255,255,.08);
+    border-radius:50%;
+    color:lightblue;
+    font-size:2.01rem;
+    transition:var(--transition);
+}
+
+.socials a:hover{
+    background:var(--gradient);
+    transform:translateY(-5px);
+}
+
+.copyright{
+    text-align:center;
+    margin-top:45px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.15);
+    color:#ccc;
+    font-size:.95rem;
+}
+
+/* ================= WHATSAPP BUTTON ================= */
+
+.whatsapp{
+    position:fixed;
+    right:25px;
+    bottom:90px;
+    width:60px;
+    height:60px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#25D366;
+    color:#fff;
+    border-radius:50%;
+    font-size:2rem;
+    box-shadow:var(--shadow);
+    z-index:999;
+    transition:var(--transition);
+}
+
+.whatsapp:hover{
+    transform:scale(1.1);
+}
+
+/* ================= SCROLL TO TOP ================= */
+
+#topBtn{
+    position:fixed;
+    right:25px;
+    bottom:20px;
+    width:52px;
+    height:52px;
+    border:none;
+    border-radius:50%;
+    background:var(--gradient);
+    color:#fff;
+    font-size:1.1rem;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    display:none;
+    z-index:999;
+    transition:var(--transition);
+}
+
+#topBtn:hover{
+    transform:translateY(-5px);
+}
+
+/* ================= DARK MODE ================= */
+
+body.dark{
+    background:#101820;
+    color:#fff;
+}
+
+body.dark .about,
+body.dark .services,
+body.dark .doctors,
+body.dark .testimonials,
+body.dark .contact{
+    background:#101820;
+}
+
+body.dark .about-box,
+body.dark .service-card,
+body.dark .doctor-card,
+body.dark .testimonial-card,
+body.dark .contact-info,
+body.dark .contact-form{
+    background:#16213e;
+    color:#fff;
+}
+
+body.dark p{
+    color:#d5d5d5;
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select{
+    background:#1f2d48;
+    color:#fff;
+    border:1px solid #355070;
+}
+
+body.dark footer{
+    background:#08121d;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes zoomIn{
+
+    from{
+        opacity:0;
+        transform:scale(.9);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+
+.about-box,
+.service-card,
+.doctor-card,
+.testimonial-card,
+.contact-info,
+.contact-form{
+    animation:zoomIn .8s ease;
+}
+.if(lang==="English"){
+    alert("English selected.");
+}
+.else if(lang==="አማርኛ"){
+    alert("የአማርኛ ቋንቋ በወደፊት ይጨመራል።");
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:991px){
+
+    section{
+        padding:80px 6%;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero-content{
+        order:2;
+    }
+
+    .hero-image{
+        order:1;
+    }
+
+    .hero-content p{
+        margin:auto auto 30px;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .navbar{
+
+        position:absolute;
+
+        top:100%;
+
+        left:-100%;
+
+        width:100%;
+
+        background:var(--white);
+
+        flex-direction:column;
+
+        text-align:center;
+
+        padding:30px;
+
+        transition:.4s;
+
+        box-shadow:var(--shadow);
+
+    }
+
+    body.dark .navbar{
+        background:#16213e;
+    }
+
+    .navbar.active{
+        left:0;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .header-right{
+        display:none;
+    }
+
+}
+
+> @P͎h͎a͎n͎t͎o͎m͎B͎o͎y͎:
+/* ================= SMALL DEVICES ================= */
+
+@media(max-width:768px){
+
+    .hero-content h1{
+        font-size:2.3rem;
+    }
+
+    .hero-content h2{
+        font-size:1.5rem;
+    }
+
+    .section-title h2{
+        font-size:2rem;
+    }
+
+    .doctor-card img{
+        height:260px;
+    }
+
+}
+
+/* ================= EXTRA SMALL ================= */
+
+@media(max-width:480px){
+
+    section{
+        padding:70px 5%;
+    }
+
+    .btn,
+    .btn-outline{
+        width:100%;
+        text-align:center;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .whatsapp{
+        width:55px;
+        height:55px;
+        font-size:1.7rem;
+    }
+
+    #topBtn{
+        width:48px;
+        height:48px;
+    }
+
+}
